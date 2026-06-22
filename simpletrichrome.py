@@ -282,14 +282,14 @@ def generateTrichrome():
         if (m.distance < 0.75 * n.distance):
             goodMatches1.append((m, n))
             
-    print("A")
+    #print("A")
             
     goodMatches2 = []
     for i, (m, n) in enumerate(matches2):
         if (m.distance < 0.75 * n.distance):
             goodMatches2.append((m, n))
             
-    print("B")
+    #print("B")
             
     mtrx_A1 = np.zeros((len(goodMatches1), 2))
     mtrx_A2 = np.zeros((len(goodMatches1), 2))
@@ -297,28 +297,28 @@ def generateTrichrome():
     mtrx_B1 = np.zeros((len(goodMatches2), 2))
     mtrx_B2 = np.zeros((len(goodMatches2), 2))
     
-    print("C")
+    #print("C")
     
     for i in range(len(goodMatches1)):
         m, n = goodMatches1[i]
         mtrx_A1[i, :] = keypoints[align1Index][m.queryIdx].pt
         mtrx_A2[i, :] = keypoints[referenceIndex][m.trainIdx].pt
         
-    print("D")
+    #print("D")
         
     for i in range(len(goodMatches2)):
         m, n = goodMatches2[i]
         mtrx_B1[i, :] = keypoints[align2Index][m.queryIdx].pt
         mtrx_B2[i, :] = keypoints[referenceIndex][m.trainIdx].pt
         
-    print("E")
+    #print("E")
         
     homography1, notUsed = cv2.findHomography(mtrx_A1, mtrx_A2, cv2.RANSAC)
     homography2, notUsed = cv2.findHomography(mtrx_B1, mtrx_B2, cv2.RANSAC)
-    print("F")
+    #print("F")
     newImg1 = cv2.warpPerspective(imgsMono[align1Index], homography1, (width, height))
     newImg2 = cv2.warpPerspective(imgsMono[align2Index], homography2, (width, height))
-    print("G")
+    #print("G")
     if alignToLocal == "RED channel reference image":
         finalChannels = [imgsMono[0], newImg1, newImg2]
     elif alignToLocal == "GREEN channel reference image":
